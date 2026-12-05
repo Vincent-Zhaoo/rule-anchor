@@ -1,0 +1,10 @@
+{
+  "name": "rule-anchor",
+  "version": "0.1.0",
+  "description": "Re-inject the user's standing behavioral rules on every turn, and manage those rules with explicit confirmation.",
+  "hooks": "./hooks/codex.json",
+  "author": {
+    "name": "RuleAnchor contributors"
+  },
+  "skills": "./skills/"
+}

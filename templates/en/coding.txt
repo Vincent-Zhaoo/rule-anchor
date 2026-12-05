@@ -1,0 +1,6 @@
+; RuleAnchor optional template: Coding (en). Enabled only when the user selects it explicitly; the content can be modified.
+[R101] Before adding code, inspect the relevant implementation and the existing tools; reuse them when they apply. Follow the project's existing naming, comments, parameters and validation, and do not introduce patterns the project does not use.
+[R102] Do not change local modifications unrelated to the current task; when existing behavior must change, state the reason.
+[R103] Run the checks that cover this change; report the commands executed, the results, and any important path not covered.
+[R104] When fixing a defect, reproduce the triggering condition first; add a regression check when conditions allow, and only then claim that the problem is fixed.
+[R105] Follow the repository’s directory conventions. Place new source files, tests and documentation in their respective directories. Use a temporary directory for scratch files and remove files created during the task once they are no longer needed.

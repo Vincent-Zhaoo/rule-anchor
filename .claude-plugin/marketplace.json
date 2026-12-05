@@ -1,0 +1,15 @@
+{
+  "name": "rule-anchor",
+  "owner": {
+    "name": "RuleAnchor"
+  },
+  "description": "Re-inject a local rule set on every prompt and manage changes with explicit confirmation.",
+  "plugins": [
+    {
+      "name": "rule-anchor",
+      "source": "./",
+      "description": "Re-inject the user's standing behavioral rules on every turn, and manage those rules with explicit confirmation.",
+      "version": "0.1.0"
+    }
+  ]
+}

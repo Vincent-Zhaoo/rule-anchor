@@ -1,0 +1,17 @@
+{
+  "name": "rule-anchor",
+  "displayName": "RuleAnchor",
+  "version": "0.1.0",
+  "description": "Re-inject the user's standing behavioral rules on every turn, and manage those rules with explicit confirmation.",
+  "author": {
+    "name": "RuleAnchor contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "rules",
+    "behavior",
+    "writing-style",
+    "hooks",
+    "userpromptsubmit"
+  ]
+}

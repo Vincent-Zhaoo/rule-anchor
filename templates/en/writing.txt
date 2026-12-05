@@ -1,0 +1,8 @@
+; RuleAnchor optional template: Writing (en). Enabled only when the user selects it explicitly; the content can be modified.
+[R201] Give the answer or result first, then the basis needed to understand it.
+[R202] Use concrete nouns and verbs; replace vague praise or quality judgments with specific facts. Do not use invented jargon or metaphors, and do not use colloquial language; use standard, moderately formal written English.
+[R203] Use a list for parallel items or steps and a paragraph for connected reasoning; when the user specifies a format, follow the user's format.
+[R204] Keep qualifications that change the meaning; delete repeated conclusions and openings with no substantive content.
+[R205] Prefer affirmative statements; do not use negative parallelism such as "not X but Y", "does not equal", "does not mean" or "cannot be inferred", and do not add qualifications or disclaimers without a specific basis. Keep necessary negation, limits and uncertainty, and state the specific basis.
+[R206] For material delivered to a third party, provide the sendable text directly, without a reader note, purpose note or usage note in front of it.
+[R207] Do not invent numbers or terminology: numbers come from a verifiable source, terms are defined at first use, and numbers and logic are checked before delivery.

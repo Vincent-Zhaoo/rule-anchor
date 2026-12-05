@@ -1,0 +1,57 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.8'
+          - os: ubuntu-latest
+            python: '3.12'
+          - os: macos-latest
+            python: '3.12'
+          - os: windows-latest
+            python: '3.12'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit and process integration tests
+        run: python -m unittest discover -v
+      - name: Compile, JSON, Bash, manifests, templates and links
+        run: python scripts/check_release.py
+      - name: Semantic mutation controls
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python scripts/check_mutations.py
+      - name: Build public source package
+        run: python scripts/build_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rule-anchor-${{ matrix.os }}-py${{ matrix.python }}
+          path: dist/*.zip
+
+  client-fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the verified client versions
+        run: npm install --global @openai/codex@0.167.0 @anthropic-ai/claude-code@2.1.319
+      - name: Codex install, trust, injection and lifecycle with local API fixture
+        run: python scripts/test_codex_integration.py
+      - name: Claude Code regression with local API fixture
+        run: python scripts/test_claude_integration.py
