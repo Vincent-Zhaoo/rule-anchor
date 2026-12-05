@@ -5,6 +5,7 @@ The fixture trusts only its disposable plugin copy after checking the loaded hoo
 against that copy. It never changes the user's hook trust, rules, auth or model.
 This checks transport and local operations, not real-model adherence or VS Code UI.
 """
+from contextlib import ExitStack
 import argparse
 import json
 import os
@@ -182,8 +183,16 @@ def run(cli=None, output=None, probe_portable=False):
 
     fixture = ResponsesFixture()
     client = None
+    def close_active_client():
+        if client:
+            client.close()
+
     try:
-        with tempfile.TemporaryDirectory(prefix='ruleanchor-codex-', dir=os.environ.get('RULEANCHOR_TEST_TMPDIR')) as directory:
+        with ExitStack() as stack:
+            directory = stack.enter_context(tempfile.TemporaryDirectory(
+                prefix='ruleanchor-codex-', dir=os.environ.get('RULEANCHOR_TEST_TMPDIR')))
+            # Stop the last app-server before removing its writable home.
+            stack.callback(close_active_client)
             base = Path(directory)
             source = base / 'plugin source 规则'
             for path in public_files():
@@ -518,8 +527,6 @@ enable_request_compression = false
             report['requests'] = len(fixture.requests)
             print('PASS CODEX_INTEGRATION_COMPLETE (local API fixture; no real model inference)', flush=True)
     finally:
-        if client:
-            client.close()
         fixture.close()
         if output:
             Path(output).parent.mkdir(parents=True, exist_ok=True)
